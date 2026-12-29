@@ -24,7 +24,4 @@ will build your js files into `dist/`
 $ npm run zip
 ```
 
-will build your game and package into a .zip file, you can upload to your server or itch.io / newground etc.# departement-of-mystery
-# departement-of-mystery
-# departement-of-mystery
-# departement-of-mystery
+will build your game and package into a .zip file, you can upload to your server or itch.io / newground etc.

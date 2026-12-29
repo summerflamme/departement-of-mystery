@@ -1,20 +1,35 @@
 import { KAPLAYCtx } from "kaplay";
 import {Person} from "../models/person.ts"
+import { SceneManager } from "./scene-manager";
+import { SceneType } from "../models/enum/scene-type";
+
 export class GameManager {
     static #instance: GameManager;
 
-    private constructor() {}
+    private k: KAPLAYCtx<{}, never> | null = null;
+
+
+    private sceneManager = new SceneManager();
 
     public static get instance(): GameManager {
         if(!GameManager.#instance){
             GameManager.#instance = new GameManager();
         }
+
         return GameManager.#instance;
+
+    }
+
+    public getEngine() : KAPLAYCtx<{}, never>{
+        // AH oui la ça peut peter
+        return this.k!;
     }
 
     public start(k: KAPLAYCtx<{}, never>): void {
+        this.k = k;
         k.loadRoot("./");
 
+        this.sceneManager.changeScene(SceneType.MENU)
 
         k.loadSprite("bean", "sprites/bean.png");
 
@@ -34,28 +49,6 @@ export class GameManager {
             k.vec2(300,800),
             k.vec2(800,800),
         ])
-
-        // player.moveTo(100,100);
-        // player.gameObj.moveTo(player.tx,player.ty, player.speed)
-        // player.movePNJ(100,300);
-        // console.log("pos après le premier moveTO ",   player.pos);
-        //
-        // player.gameObj.onUpdate(() => {
-        //     if(player.gameObj.pos.x == player.tx && player.gameObj.pos.y == player.ty ) {
-        //         player.movePNJ(800,800);
-        //         console.log("pos après le premier moveTO ",   player.pos);
-        //     }
-        // })
-
-
-
-
-
-        // const player2 = new Person("Adrien", "Développeur", 200, 200, 200, k );
-        //
-        // console.log(player2);
-        // console.log(player2.pos);
-        // console.log(player2.id);
     }
 
     public changeScene(){

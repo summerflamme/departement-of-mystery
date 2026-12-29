@@ -1,0 +1,10 @@
+COZY WINTER - Free 32x32 Top-Down Tileset
+Copyright (c) 2026 Sprout
+
+This pack is licensed under the Creative Commons Attribution 4.0 International
+license (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+You may use, edit and share it, also in commercial games, as long as you give credit.
+
+Credit line (put it in your game credits or store page):
+  "Cozy Winter tileset by Sprout - https://sproutg.itch.io" (CC BY 4.0)

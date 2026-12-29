@@ -1,14 +1,15 @@
 {
-	"name": "tsd",
+	"name": "departement-of-miracles",
 	"type": "module",
 	"scripts": {
-		"build": "vite build",
+		"build": "tsc && vite build",
 		"dev": "vite",
 		"preview": "vite preview",
 		"zip": "npm run build && cd dist && zip-a-folder \"**/*\" game.zip -q"
 	},
 	"dependencies": {
-		"kaplay": "^3001.0.19"
+		"kaplay": "^3001.0.19",
+		"typescript": "^7.1.2"
 	},
 	"devDependencies": {
 		"@types/node": "^26.6.12",

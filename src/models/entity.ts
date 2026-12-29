@@ -1,19 +1,17 @@
-import {Comp, GameObj, Vec2} from "kaplay";
-import { k } from "../main"
+import {Comp, GameObj, KAPLAYCtx, Vec2} from "kaplay";
 export class Entity{
-    id: number;
+    readonly id: number;
+    private static nextId: number = 0;
     gameObj: GameObj;
-    protected readonly k = k
+    protected readonly k: KAPLAYCtx;
 
-    constructor(component: (Comp | string | Record<string, any>)[]) {
+    constructor(k: KAPLAYCtx,component: (Comp | string | Record<string, any>)[], ) {
+        this.k = k
         this.gameObj = k.add([
             ...component,
             { classInstance: this}
         ])
-    }
-
-    get _id(){
-        return this.id;
+        this.id = Entity.nextId++
     }
 
     get pos():Vec2 {

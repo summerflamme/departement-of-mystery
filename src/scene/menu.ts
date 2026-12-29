@@ -21,6 +21,7 @@ export class Menu extends Scene {
         k.add([k.sprite("playBtn", {frame: 2, height: 64}), k.pos(k.center())])
         k.add([k.sprite("playBtn", {frame: 16, height: 64}), k.pos(k.center().x, k.center().y + 80)])
 
+
     }
 
     public loop(){

@@ -6,4 +6,8 @@ export class Scene {
 
     public constructor(){}
 
+    public drawFirst(){}
+
+    public loop(){}
+
 }

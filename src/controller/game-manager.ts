@@ -1,26 +1,36 @@
 import kaplay, { KAPLAYCtx } from "kaplay";
+import { SceneManager } from "./scene-manager";
+import { SceneType } from "../models/enum/scene-type";
 
 export class GameManager {
     static #instance: GameManager;
 
-    private constructor() {}
+    private k: KAPLAYCtx<{}, never> | null = null;
+    
+    
+    private sceneManager = new SceneManager(); 
 
     public static get instance(): GameManager {
         if(!GameManager.#instance){
             GameManager.#instance = new GameManager();
         }
+        
         return GameManager.#instance;
+
+    }
+
+    public getEngine() : KAPLAYCtx<{}, never>{
+        // AH oui la ça peut peter
+        return this.k!;
     }
 
     public start(k: KAPLAYCtx<{}, never>): void {
+        this.k = k;
         k.loadRoot("./");
 
+        this.sceneManager.changeScene(SceneType.MENU)
 
-        k.loadSprite("bean", "sprites/bean.png");
 
-        k.add([k.pos(120, 80), k.sprite("bean")]);
-
-        k.onMousePress(() => k.addKaboom(k.mousePos()));
     }
 
     public changeScene(){
